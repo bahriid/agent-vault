@@ -24,7 +24,8 @@ TRACE = re.compile(
     "|\U0001F916",
     re.I,
 )
-WRITES_TEXT = re.compile(r"(^|[;&|(]\s*)git(\s+-C\s+\S+)?\s+(commit|tag|merge)\b")
+# Any command that mentions git is checked, so global options (-c, -C, --no-pager) cannot slip past.
+USES_GIT = re.compile(r"\bgit\b")
 
 
 def command_of(data):
@@ -41,7 +42,7 @@ def command_of(data):
 
 def check(cmd, cwd=""):
     """Return a reason string if the command must be blocked, else ''."""
-    if not WRITES_TEXT.search(cmd):
+    if not USES_GIT.search(cmd):
         return ""
     if TRACE.search(cmd):
         return "the commit command carries an AI trailer"
@@ -55,6 +56,8 @@ def check(cmd, cwd=""):
             path = parts[i + 1]
         elif p.startswith("--file="):
             path = p[7:]
+        elif p.startswith("-F") and len(p) > 2:
+            path = p[2:]
         if path:
             if not os.path.isabs(path) and cwd:
                 path = os.path.join(cwd, path)
