@@ -18,7 +18,11 @@ The rules for the agent live in one file, `AGENTS.md`. `CLAUDE.md` and `GEMINI.m
 
 ## Quick start
 
-Get this folder (clone or download it), replace "Dana" in `Areas/profile.md` with yourself, then install the hooks for your agent. Python 3 is the only dependency.
+Clone this repo, replace "Dana" in `Areas/profile.md` with yourself, then install the hooks for your agent. Python 3 is the only dependency.
+
+```sh
+git clone https://github.com/bahriid/agent-vault
+```
 
 Claude Code:
 ```sh
