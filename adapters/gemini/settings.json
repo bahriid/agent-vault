@@ -1,0 +1,19 @@
+{
+  "hooks": {
+    "BeforeAgent": [
+      {
+        "hooks": [
+          { "name": "agent-vault-detect", "type": "command", "command": "python3 \"__VAULT__/loop/detect.py\" --agent gemini --vault \"__VAULT__\"", "timeout": 10000 }
+        ]
+      }
+    ],
+    "BeforeTool": [
+      {
+        "matcher": "run_shell_command",
+        "hooks": [
+          { "name": "agent-vault-gate-commit", "type": "command", "command": "python3 \"__VAULT__/loop/gate_commit.py\"", "timeout": 10000 }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "python3 \"__VAULT__/loop/detect.py\" --agent codex --vault \"__VAULT__\"", "timeout": 10 }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "python3 \"__VAULT__/loop/gate_commit.py\"", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}

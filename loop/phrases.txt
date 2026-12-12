@@ -1,0 +1,37 @@
+# One phrase per line, matched case-insensitively as a substring of the prompt.
+# Lines starting with # are ignored. Add your own words and languages.
+
+# English
+too long
+too short
+that's wrong
+thats wrong
+that is wrong
+not what i asked
+not what i wanted
+i already said
+i already told you
+i told you
+you forgot
+why did you
+stop doing that
+don't do that
+do not do that
+wrong again
+that's not right
+not like that
+you missed
+
+# Indonesian
+kepanjangan
+terlalu panjang
+ngawur
+bukan gitu
+jangan gitu
+kok gitu
+kok nyuruh
+salah lagi
+udah dibilang
+udah aku bilang
+kan udah
+terlalu ai
