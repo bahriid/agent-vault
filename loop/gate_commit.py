@@ -11,6 +11,10 @@ and show stderr to the model".
 
 Blocks: Co-Authored-By lines naming an AI, "Generated with ...", robot emoji. A commit
 message passed with -F/--file is read and checked too.
+
+This gate reads the command line, so it is a guard rail for an agent, not a security
+boundary. For a hard guarantee, add the same TRACE check to git's own commit-msg hook,
+which sees the final message however it was supplied.
 """
 import json
 import os
@@ -52,12 +56,11 @@ def check(cmd, cwd=""):
         parts = cmd.split()
     for i, p in enumerate(parts):
         path = ""
-        if p in ("-F", "--file") and i + 1 < len(parts):
-            path = parts[i + 1]
-        elif p.startswith("--file="):
-            path = p[7:]
-        elif p.startswith("-F") and len(p) > 2:
-            path = p[2:]
+        short = re.match(r"^-[A-Za-z]*F(.*)$", p)  # -F, -aF, -Fmsg.txt
+        long_ = re.match(r"^--fi(?:l(?:e)?)?(?:=(.*))?$", p)  # --fi, --fil, --file[=path]
+        m = short or long_
+        if m:
+            path = m.group(1) or (parts[i + 1] if i + 1 < len(parts) else "")
         if path:
             if not os.path.isabs(path) and cwd:
                 path = os.path.join(cwd, path)
